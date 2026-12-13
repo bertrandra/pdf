@@ -40,6 +40,8 @@ s'écrit autrement. Un PDF sans rien de cela garde ses octets.
 
 ### Corrigé
 
+- La CI tourne sur Ubuntu 24.04 nommément : sur l’image `ubuntu-latest` devenue Ubuntu 26.04, Playwright 1.56.1 ne
+  savait plus installer ses navigateurs, et les tests de navigateur échouaient avant de commencer.
 - Un PDF protégé dit s'il demande un mot de passe pour s'ouvrir, ou si son auteur en interdit seulement la
   modification (le cas des relevés et factures protégés).
 
