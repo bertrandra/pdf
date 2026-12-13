@@ -150,7 +150,7 @@ export function Application() {
         </main>
       )}
       <Attente travail={atelier.travail} arreter={atelier.arretable ? atelier.interrompre : null} />
-      {apercu !== null ? <Apercu montage={montage} id={apercu} changer={setApercu} fermer={fermerApercu} /> : null}
+      {apercu !== null ? <Apercu montage={montage} id={apercu} changer={setApercu} fermer={fermerApercu} enregistrerPng={id => void atelier.enregistrerPagePng(id)} /> : null}
       {scission ? <Scinder total={montage.pages.length} nom={nomDeSortie(montage)} fermer={() => setScission(false)}
         enregistrer={r => { setScission(false); void atelier.enregistrerScission(r); }} /> : null}
       {numerotation ? <Numeroter actuelle={montage.numerotation} total={montage.pages.length} fermer={() => setNumerotation(false)}

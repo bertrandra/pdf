@@ -22,6 +22,8 @@ s'écrit autrement. Un PDF sans rien de cela garde ses octets.
 
 ### Ajouté
 
+- « Enregistrer en PNG » dans l’aperçu en grand : la page affichée, rotation comprise, à 150 dpi, nommée d’après le
+  document et son rang (« rapport-page-3.png »).
 - Choisir les langues des pages scannées (français, anglais) dans la boîte de conversion ; la page s'en souvient.
   Le français seul charge 3 Mo au lieu de 16.
 - Une page scannée de côté ou à l'envers se lit dans son sens : droite dans PowerPoint et Word, et sa couche de texte
