@@ -11,7 +11,9 @@ import { pageSource, tailleVue, type Montage } from '../model/montage.js';
 /** Au-dela, un rendu couterait trop de memoire pour ce qu'il montre ; l'image s'agrandit alors sans plus de detail. */
 const RENDU_MAX = 4096;
 
-export function Apercu({ montage, id, changer, fermer }: { montage: Montage; id: string; changer: (id: string) => void; fermer: () => void }) {
+export function Apercu({ montage, id, changer, fermer, enregistrerPng }: {
+  montage: Montage; id: string; changer: (id: string) => void; fermer: () => void; enregistrerPng: (id: string) => void;
+}) {
   const zone = useRef<HTMLDivElement>(null);
   const toile = useRef<HTMLCanvasElement>(null);
   const fermerBouton = useRef<HTMLButtonElement>(null);
@@ -111,6 +113,7 @@ export function Apercu({ montage, id, changer, fermer }: { montage: Montage; id:
             <button type="button" aria-pressed={zoom.mode === 'largeur'} onClick={() => setZoom({ mode: 'largeur' })}>Pleine largeur</button>
             <button type="button" aria-pressed={zoom.mode === 'libre' && Math.abs(echelle - 1) < 1e-3} onClick={() => setZoom({ mode: 'libre', echelle: 1 })}>100 %</button>
           </div>
+          <button type="button" onClick={() => enregistrerPng(page.id)} title="La page telle qu’elle est affichée, rotation comprise, à 150 dpi">Enregistrer en PNG</button>
           <button ref={fermerBouton} type="button" onClick={fermer}>Fermer</button>
         </div>
         <div ref={zone} className="apercu-zone" tabIndex={-1}>

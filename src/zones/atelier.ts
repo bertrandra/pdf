@@ -17,13 +17,15 @@ import { pdfBlanc } from '../export/pageBlanche.js';
 import { ecrireZip } from '../export/zip.js';
 import { declarerSource, oublierSource, protectionDe } from '../io/apercu.js';
 import { convertir, type FormatConversion } from '../io/conversion.js';
+import { ANNULE, raison, type Message } from './messages.js';
+import { enregistrerPagePng } from './pagePng.js';
 import type { LangueOcr } from '../io/ocr.js';
 import { lireFichier, telecharger } from '../io/fichiers.js';
 import { fichierPdf, lirePdf } from '../io/lecture.js';
 import { MONTAGE_VIDE, pageSource, tailleVue, type Montage, type Numerotation } from '../model/montage.js';
 import { annuler as annulerH, avancer, historique, retablir as retablirH, type Historique } from '../util/historique.js';
 
-export type Message = { readonly type: 'info' | 'alerte' | 'echec'; readonly texte: string };
+export type { Message } from './messages.js';
 
 /** Le nom du fichier enregistre : celui du premier PDF ouvert (une page blanche ne compte pas), ou « document.pdf ». */
 export const nomDeSortie = (m: Montage): string => (m.sources.find(s => s.vierge !== true)?.nom.replace(/\.pdf$/i, '') || 'document') + '.pdf';
@@ -47,10 +49,7 @@ export function avancee(etape: 'chargement' | 'ocr' | 'page', fait: number, tota
   return 'Conversion : ' + fait + ' page' + (fait > 1 ? 's' : '') + ' sur ' + total + '…';
 }
 
-/** Le message quand la personne a refuse l'enregistrement que l'hote lui proposait : un choix, pas un echec. */
-const ANNULE: Message = { type: 'info', texte: 'Enregistrement annulé.' };
 
-const raison = (e: unknown): string => (e instanceof Error ? e.message : 'Erreur inattendue.');
 
 const pluriel = (n: number, mot: string): string => n + ' ' + mot + (n > 1 ? 's' : '');
 
@@ -257,7 +256,8 @@ export function useAtelier() {
   return {
     montage, peutAnnuler: h.passe.length > 0, peutRetablir: h.futur.length > 0,
     selection, setSelection, palier, setPalier, message, setMessage, travail, occupe: travail !== null, arretable, interrompre,
-    ajouterFichiers, insererPageBlanche, enregistrer, enregistrerScission, convertirEn, ...verbes
+    ajouterFichiers, insererPageBlanche, enregistrer, enregistrerScission, convertirEn, ...verbes,
+    enregistrerPagePng: (id: string) => enregistrerPagePng(montage, id, nomDeSortie(montage), octets.current, mener, setMessage)
   };
 }
 

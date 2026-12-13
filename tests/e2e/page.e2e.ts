@@ -111,6 +111,32 @@ describe('la page', () => {
     await page.close();
   });
 
+  it('enregistre la page affichee en PNG, rotation comprise', async () => {
+    const { page, erreurs } = await ouvrirPage();
+    await deposer(page, [{ name: 'rapport.pdf', octets: await pdfTemoin('A', [{ largeur: 595, hauteur: 842 }, { largeur: 595, hauteur: 842 }]) }]);
+    await expect.poll(() => page.locator('.vignette').count()).toBe(2);
+    // La seconde page, tournee d'un quart de tour : l'image doit etre en paysage.
+    await page.locator('.vignette').nth(1).click();
+    await page.keyboard.press('r');
+    await page.locator('.vignette').nth(1).dblclick();
+    const dialogue = page.getByRole('dialog');
+    await expect.poll(() => dialogue.getAttribute('aria-label')).toBe('Page 2 sur 2');
+    const telechargement = page.waitForEvent('download');
+    await dialogue.getByRole('button', { name: 'Enregistrer en PNG' }).click();
+    const fichier = await telechargement;
+    expect(fichier.suggestedFilename()).toBe('rapport-page-2.png');
+    const png = readFileSync(await fichier.path());
+    expect(png.subarray(1, 4).toString('latin1')).toBe('PNG');
+    // L'en-tete IHDR : largeur et hauteur en pixels, a 150 dpi (842 x 595 points vus) ; la hauteur suit la largeur arrondie.
+    const largeur = Math.round(842 * 150 / 72);
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([largeur, Math.round(largeur * 595 / 842)]);
+    await expect.poll(() => page.locator('[role=status]').textContent()).toContain('« rapport-page-2.png » enregistré');
+    // L'apercu reste ouvert sur la meme page.
+    expect(await dialogue.getAttribute('aria-label')).toBe('Page 2 sur 2');
+    expect(erreurs).toEqual([]);
+    await page.close();
+  });
+
   it('range, tourne et enregistre un PDF fidele', async () => {
     const { page, erreurs } = await ouvrirPage();
     await deposer(page, [{ name: 'rapport.pdf', octets: await pdfTemoin('A', [{ largeur: 100, hauteur: 200 }, { largeur: 300, hauteur: 400 }]) }]);

@@ -25,6 +25,8 @@ sur place, rien ne part sur le réseau.
   le reste ne change pas ; ou une image PNG par page.
 - **Zoomer** : la grille par paliers (curseur, + et −, Ctrl+molette), l'aperçu d'une page en grand (double clic ou
   Entrée) en pourcentage, page entière ou pleine largeur.
+- **Enregistrer une page en image** : dans l'aperçu en grand, « Enregistrer en PNG » enregistre la page affichée,
+  rotation comprise, à 150 dpi (`rapport-page-3.png`).
 
 ## Démarrer
 

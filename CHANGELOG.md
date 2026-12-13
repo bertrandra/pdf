@@ -22,6 +22,8 @@ s'écrit autrement. Un PDF sans rien de cela garde ses octets.
 
 ### Ajouté
 
+- « Enregistrer en PNG » dans l’aperçu en grand : la page affichée, rotation comprise, à 150 dpi, nommée d’après le
+  document et son rang (« rapport-page-3.png »).
 - Choisir les langues des pages scannées (français, anglais) dans la boîte de conversion ; la page s'en souvient.
   Le français seul charge 3 Mo au lieu de 16.
 - Une page scannée de côté ou à l'envers se lit dans son sens : droite dans PowerPoint et Word, et sa couche de texte
@@ -38,6 +40,8 @@ s'écrit autrement. Un PDF sans rien de cela garde ses octets.
 
 ### Corrigé
 
+- La CI tourne sur Ubuntu 24.04 nommément : sur l’image `ubuntu-latest` devenue Ubuntu 26.04, Playwright 1.56.1 ne
+  savait plus installer ses navigateurs, et les tests de navigateur échouaient avant de commencer.
 - Un PDF protégé dit s'il demande un mot de passe pour s'ouvrir, ou si son auteur en interdit seulement la
   modification (le cas des relevés et factures protégés).
 
